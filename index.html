@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Managed Wi-Fi Pipeline</title>
+<style>
+:root{--navy:#0B2A4A;--blue:#1F5FA8;--teal:#12A4A4;--orange:#F28C28;--green:#2E9E5B;--amber:#F2B01E;--red:#D64545;--bg:#F3F6FA;--line:#D9E1EC;--grey:#6B7A90;--ink:#1F2937}
+*{box-sizing:border-box}
+body{margin:0;font:13px/1.45 Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg)}
+#app{display:flex;min-height:100vh}
+aside{width:206px;background:var(--navy);color:#fff;flex:none;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto}
+aside h1{font-size:15px;margin:0;padding:18px 16px 4px}aside .sub{padding:0 16px 14px;color:#9fb6d3;font-size:11px}
+aside a{display:block;padding:9px 16px;color:#cfe0f3;text-decoration:none;cursor:pointer;border-left:3px solid transparent;font-size:13px}
+aside a:hover{background:#12385f}aside a.on{background:#12385f;color:#fff;border-left-color:var(--orange);font-weight:bold}
+aside .grp{padding:12px 16px 4px;font-size:10px;letter-spacing:.08em;color:#7f9bbd}
+aside .foot{margin-top:auto;padding:12px 16px;font-size:11px;color:#9fb6d3;border-top:1px solid #174269}
+aside .foot button{margin-top:6px}
+main{flex:1;min-width:0;padding:0 22px 40px}
+.top{display:flex;align-items:center;gap:12px;padding:14px 0 6px;flex-wrap:wrap}
+.top h2{margin:0;font-size:20px;color:var(--navy)}.top .meta{color:var(--grey);font-size:11px}.top .sp{flex:1}
+.bar{background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 12px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:6px 0 12px}
+.bar label{font-size:11px;color:var(--grey);font-weight:bold;display:flex;flex-direction:column;gap:2px}
+select,input,textarea,button{font:inherit}
+select,input[type=text],input[type=number],input[type=date],input[type=month],textarea{border:1px solid #b9c6d8;border-radius:4px;padding:5px 7px;background:#fff;min-width:120px}
+button{border:0;border-radius:4px;padding:7px 13px;cursor:pointer;background:var(--blue);color:#fff;font-weight:bold}
+button.sec{background:#fff;color:var(--blue);border:1px solid var(--blue)}button.red{background:var(--red)}button.sm{padding:3px 8px;font-size:11px}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+.cards.c6{grid-template-columns:repeat(6,1fr)}.cards.c4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:5px;padding:9px 12px}
+.card .l{font-size:10px;color:var(--grey);font-weight:bold;letter-spacing:.04em;text-transform:uppercase}.card .v{font-size:21px;font-weight:bold;color:var(--navy);margin:2px 0}.card .s{font-size:11px;color:var(--grey);font-style:italic}
+.card.g{border-left-color:var(--green)}.card.r{border-left-color:var(--red)}.card.a{border-left-color:var(--amber)}.card.o{border-left-color:var(--orange)}.card.t{border-left-color:var(--teal)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-width:0}
+.panel h3{margin:0 0 8px;font-size:13px;color:var(--navy)}
+.chart{position:relative;height:300px}.chart.tall{height:380px}
+.tw{overflow:auto;max-height:640px;background:#fff;border:1px solid var(--line);border-radius:6px;margin-bottom:14px}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{background:var(--navy);color:#fff;padding:7px 8px;font-size:11px;text-align:center;position:sticky;top:0;z-index:1}
+td{padding:5px 8px;border-bottom:1px solid #e6ecf4;white-space:nowrap}tr:nth-child(even) td{background:#f8fafc}
+td.n{text-align:right}td.c{text-align:center}tr.tot td{background:var(--line);font-weight:bold;border-top:2px solid var(--navy)}tr.dim td{color:#a0a8b5;background:#f2f4f7}
+tr.click{cursor:pointer}tr.click:hover td{background:#e9f1fb}
+.chip{display:inline-block;padding:1px 8px;border-radius:10px;font-weight:bold;font-size:11px;color:#fff;background:#8895a7}
+.Green,.Won,.Moved\ Forward{background:var(--green)}.Amber,.Moved\ Back,.Unchanged\ 2\ Wks{background:var(--amber);color:#1f2937}.Red,.Lost,.Unchanged\ 3\+\ Wks{background:var(--red)}.Open{background:var(--blue)}.Closed{background:#aab4c3}
+.sec-t{font-size:12px;font-weight:bold;color:var(--navy);border-bottom:2px solid var(--teal);padding:4px 0;margin:14px 0 8px}
+.note{font-size:11px;color:var(--grey);font-style:italic;margin:4px 0 10px}
+.modal-bg{position:fixed;inset:0;background:rgba(11,42,74,.55);display:none;align-items:flex-start;justify-content:center;overflow:auto;z-index:20;padding:30px 10px}
+.modal{background:#fff;border-radius:8px;width:min(980px,100%);padding:16px 20px}
+.modal h3{margin:0 0 10px;color:var(--navy)}.fg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.fg label{display:flex;flex-direction:column;font-size:11px;font-weight:bold;color:var(--grey);gap:2px}.fg label.w2{grid-column:span 2}.fg label.w4{grid-column:span 4}
+.fg input,.fg select,.fg textarea{width:100%;min-width:0}.fg input[readonly]{background:#eef2f7}
+.prev{background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:8px 10px;margin:10px 0;display:flex;gap:18px;flex-wrap:wrap;font-size:12px}.prev b{color:var(--navy)}
+.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+#toast{position:fixed;right:18px;bottom:18px;background:var(--navy);color:#fff;padding:10px 16px;border-radius:6px;display:none;z-index:50;max-width:420px}#toast.err{background:var(--red)}
+#signin{margin:12vh auto;max-width:440px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:28px;text-align:center}#signin h2{color:var(--navy);margin-top:0}
+.heat{text-align:center;font-weight:bold}
+@media(max-width:1000px){.cards,.cards.c6,.cards.c4{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.fg{grid-template-columns:repeat(2,1fr)}aside{width:150px}}
+@media print{aside,.bar,.actions,button{display:none!important}main{padding:0}.tw{max-height:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="nav"></aside>
+  <main><div id="banner"></div><div id="view"></div></main>
+</div>
+<div class="modal-bg" id="modalbg"><div class="modal" id="modal"></div></div>
+<div id="toast"></div>
+<script src="config.js"></script>
+<script src="vendor/chart.umd.js"></script>
+<script src="vendor/msal-browser.min.js"></script>
+<script src="js/schema.js"></script>
+<script src="js/engine.js"></script>
+<script src="demo-data.js"></script>
+<script src="js/backend.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
