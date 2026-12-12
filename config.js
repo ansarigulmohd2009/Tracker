@@ -15,7 +15,7 @@ window.APP_CONFIG = {
   },
 
   google: {                                         // step-by-step: GOOGLE_SETUP.md
-    webAppUrl: "",                                  // Apps Script web app URL (ends with /exec)
+    webAppUrl: "https://script.google.com/macros/s/AKfycbzNqQWCboEJ7FIBah7LI60zeIIwEqmdaJh4NFM4jp6mUps4MJvoFn59Sj_LurlIthuL5g/exec",                                  // Apps Script web app URL (ends with /exec)
     token: ""                                       // leave empty to be asked at sign-in
   }
 };
