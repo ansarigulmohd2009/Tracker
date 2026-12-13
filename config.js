@@ -4,6 +4,6 @@
 //  stored in this browser only).
 // ──────────────────────────────────────────────────────────────
 window.WIFI_CONFIG = {
-  API_URL: '',          // e.g. 'https://script.google.com/macros/s/AKfy.../exec'
+  API_URL: 'https://script.google.com/macros/s/AKfycbzdN15XIzVjR9GhYkrD-1rypQJJc4AqAw4705VuL8lpFV_l09OHzFDiinkTIRZUBcvo3g/exec',          // e.g. 'https://script.google.com/macros/s/AKfy.../exec'
   APP_NAME: 'Wi-Fi Pipeline',
 };
